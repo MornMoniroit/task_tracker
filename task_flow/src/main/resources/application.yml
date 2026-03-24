@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: 123
+    url: jdbc:postgresql://localhost:5432/task_flow
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  main:
+    allow-circular-references: true
+
+    servlet:
+      multipart:
+        max-file-size: 50MB
+        max-request-size: 100MB
+
+    file:
+      uploadPath: C:/Users/Moniroit/IdeaProjects/user_profile/
+server:
+  port: 8090
+
+jwt:
+  # use a long secret (at least 32 bytes). In production keep in vault or environment variable.
+  secret: "ChangeThisSecretKeyToSomethingVeryLongAndKeepItSafe1234567890"
+  expiration-ms: 3600000 # 1 hour
